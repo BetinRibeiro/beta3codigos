@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Jogo do Número Aleatório</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen">
+    <main class="max-w-3xl mx-auto p-4 md:p-6">
+        <!-- Cabeçalho -->
+        <header class="flex items-center justify-between gap-4 mb-6">
+            <h1 class="text-xl md:text-2xl font-bold tracking-tight">
+                Acerte o Número
+            </h1>
+            <div class="flex items-center gap-3">
+                <div class="text-sm md:text-base">
+                    Tempo: <span id="timer" class="font-mono tabular-nums">02:00</span>
+                </div>
+                <div class="text-sm md:text-base">
+                    Pontos: <span id="score" class="font-bold">0</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Feedback -->
+        <section id="feedback" class="h-8 mb-3 flex items-center">
+            <p id="feedbackText" class="text-lg font-semibold"></p>
+        </section>
+
+        <!-- Área da figura -->
+        <section class="rounded-xl border border-slate-700 bg-slate-800/60 p-6 flex flex-col items-center justify-center gap-4">
+            <figure class="w-48 h-48 md:w-56 md:h-56 rounded-xl overflow-hidden border border-slate-600 bg-slate-700/50 flex items-center justify-center shadow-lg">
+                <img id="randomImage" alt="Imagem do número" class="max-w-full max-h-full object-contain select-none" />
+            </figure>
+            <div class="text-sm text-slate-300">Acerte o número que está aparecendo.</div>
+        </section>
+
+        <!-- Botões 1 a 9 -->
+        <section class="mt-6">
+            <div class="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-9 gap-3">
+                <button data-number="1" class="number-btn aspect-square rounded-lg bg-slate-700 hover:bg-slate-600 active:scale-[0.98] transition border border-slate-600 text-2xl font-bold focus:outline-none focus:ring-2 focus:ring-blue-400">1</button>
+                <button data-number="2" class="number-btn aspect-square rounded-lg bg-slate-700 hover:bg-slate-600 active:scale-[0.98] transition border border-slate-600 text-2xl font-bold focus:outline-none focus:ring-2 focus:ring-blue-400">2</button>
+                <button data-number="3" class="number-btn aspect-square rounded-lg bg-slate-700 hover:bg-slate-600 active:scale-[0.98] transition border border-slate-600 text-2xl font-bold focus:outline-none focus:ring-2 focus:ring-blue-400">3</button>
+                <button data-number="4" class="number-btn aspect-square rounded-lg bg-slate-700 hover:bg-slate-600 active:scale-[0.98] transition border border-slate-600 text-2xl font-bold focus:outline-none focus:ring-2 focus:ring-blue-400">4</button>
+                <button data-number="5" class="number-btn aspect-square rounded-lg bg-slate-700 hover:bg-slate-600 active:scale-[0.98] transition border border-slate-600 text-2xl font-bold focus:outline-none focus:ring-2 focus:ring-blue-400">5</button>
+                <button data-number="6" class="number-btn aspect-square rounded-lg bg-slate-700 hover:bg-slate-600 active:scale-[0.98] transition border border-slate-600 text-2xl font-bold focus:outline-none focus:ring-2 focus:ring-blue-400">6</button>
+                <button data-number="7" class="number-btn aspect-square rounded-lg bg-slate-700 hover:bg-slate-600 active:scale-[0.98] transition border border-slate-600 text-2xl font-bold focus:outline-none focus:ring-2 focus:ring-blue-400">7</button>
+                <button data-number="8" class="number-btn aspect-square rounded-lg bg-slate-700 hover:bg-slate-600 active:scale-[0.98] transition border border-slate-600 text-2xl font-bold focus:outline-none focus:ring-2 focus:ring-blue-400">8</button>
+                <button data-number="9" class="number-btn aspect-square rounded-lg bg-slate-700 hover:bg-slate-600 active:scale-[0.98] transition border border-slate-600 text-2xl font-bold focus:outline-none focus:ring-2 focus:ring-blue-400">9</button>
+            </div>
+        </section>
+
+        <!-- Controles -->
+        <section class="mt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <button id="startBtn" class="px-5 py-3 rounded-lg bg-blue-600 hover:bg-blue-500 font-semibold transition border border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-400">
+                Iniciar / Reiniciar
+            </button>
+            <div class="text-sm text-slate-400">
+                Você tem 2 minutos para acertar o máximo possível.
+            </div>
+        </section>
+
+        <!-- Fim de jogo -->
+        <section id="overlay" class="fixed inset-0 bg-black/70 backdrop-blur-sm hidden items-center justify-center p-4">
+            <div class="bg-slate-800 border border-slate-700 rounded-xl p-6 max-w-sm w-full text-center shadow-xl">
+                <h2 class="text-2xl font-bold mb-2">Tempo esgotado!</h2>
+                <p class="text-lg mb-4">Pontuação final: <span id="finalScore" class="font-bold">0</span></p>
+                <button id="playAgainBtn" class="px-5 py-3 rounded-lg bg-blue-600 hover:bg-blue-500 font-semibold transition border border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-400">
+                    Jogar novamente
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
